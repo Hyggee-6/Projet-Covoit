@@ -55,7 +55,32 @@ return function (RouteBuilder $routes): void {
          * its action called 'display', and we pass a param to select the view file
          * to use (in this case, templates/Pages/home.php)...
          */
-        $builder->connect('/', ['controller' => 'Pages', 'action' => 'display', 'home']);
+        #Toutes les routes pour la page de connextion
+        $builder->connect('/', ['controller' => 'Connexion', 'action' => 'index']);
+        $builder->connect('/connexion/envoyer-code', ['controller' => 'Connexion', 'action' => 'sendCode'])
+        ->setMethods(['POST']);
+        $builder->connect('/connexion/verifier', ['controller' => 'Connexion', 'action' => 'verify']);
+        $builder->connect('/connexion/valider-code', ['controller' => 'Connexion', 'action' => 'validateCode'])
+        ->setMethods(['POST']);
+        $builder->connect('/accueil', ['controller' => 'Accueil', 'action' => 'gotomain']);
+        
+        #Les routes pour naviguer sur le site
+        $builder->connect('/trajets/proposer', ['controller' => 'Trajets', 'action' => 'proposer']);
+
+        #Route pour lancer la recherche de trajets
+        $builder->connect('/trajets/rechercher', ['controller' => 'Trajets', 'action' => 'rechercher']);
+        $builder->connect('/connexion/deconnexion', ['controller' => 'Connexion', 'action' => 'logout']);
+        $builder->connect('/trajets/mes-trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']);
+        $builder->connect('/profil', ['controller' => 'Users', 'action' => 'profile']);
+
+        #Routes pour les actions sur les trajets
+        $builder->connect('/trajets/proposer', ['controller' => 'Trajets', 'action' => 'proposer']);
+        $builder->connect('/trajets/voir/{id}', ['controller' => 'Trajets', 'action' => 'voir'])->setPass(['id']);
+        $builder->connect('/trajets/modifier/{id}', ['controller' => 'Trajets', 'action' => 'modifier'])->setPass(['id']);
+        $builder->connect('/trajets/supprimer/{id}', ['controller' => 'Trajets', 'action' => 'supprimer'])->setPass(['id'])->setMethods(['POST', 'DELETE']);
+
+
+
 
         /*
          * ...and connect the rest of 'Pages' controller's URLs.
