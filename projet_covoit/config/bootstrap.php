@@ -188,7 +188,7 @@ ConnectionManager::setConfig(Configure::consume('Datasources'));
 TransportFactory::setConfig(Configure::consume('EmailTransport'));
 Mailer::setConfig(Configure::consume('Email'));
 Log::setConfig(Configure::consume('Log'));
-Security::setSalt(Configure::consume('Security.salt'));
+Security::setSalt(Configure::read('Security.salt') ?: env('SECURITY_SALT', bin2hex(random_bytes(32))));
 
 /*
  * Setup detectors for mobile and tablet.
