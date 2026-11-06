@@ -56,10 +56,7 @@ class UsersTable extends Table
     {
         $validator
             ->scalar('username')
-<<<<<<< HEAD
             ->maxLength('username', 50)
-=======
->>>>>>> 15f6bf94e0f4d925f729b41b88589fcc7ba42883
             ->requirePresence('username', 'create')
             ->notEmptyString('username')
             ->add('username', 'unique', ['rule' => 'validateUnique', 'provider' => 'table']);
@@ -72,10 +69,7 @@ class UsersTable extends Table
 
         $validator
             ->scalar('password')
-<<<<<<< HEAD
             ->maxLength('password', 255)
-=======
->>>>>>> 15f6bf94e0f4d925f729b41b88589fcc7ba42883
             ->requirePresence('password', 'create')
             ->notEmptyString('password');
 
@@ -85,10 +79,7 @@ class UsersTable extends Table
 
         $validator
             ->scalar('verification_code_hash')
-<<<<<<< HEAD
             ->maxLength('verification_code_hash', 255)
-=======
->>>>>>> 15f6bf94e0f4d925f729b41b88589fcc7ba42883
             ->allowEmptyString('verification_code_hash');
 
         $validator
@@ -97,10 +88,7 @@ class UsersTable extends Table
 
         $validator
             ->integer('verification_attempts')
-<<<<<<< HEAD
-=======
             ->requirePresence('verification_attempts', 'create')
->>>>>>> 15f6bf94e0f4d925f729b41b88589fcc7ba42883
             ->notEmptyString('verification_attempts');
 
         $validator
