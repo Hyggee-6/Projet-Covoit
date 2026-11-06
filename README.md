@@ -11,13 +11,13 @@ Application de covoiturage pour les étudiants de l'ISEN.
 ---
 
 ## L'équipe
-| Membre | Compte GitLab |
-|--------|---------------|
-| Ian TORNIER | i_tornie
-| Nathan DECHARGE | n_dechar
-| Gabriel THUET | g_thuet
-| Baptiste | b_lechat
----
+|      Membres     | Comptes GitLab |\
+|------------------|----------------|\
+|  Ian TORNIER     |    i_tornie    |\
+|  Nathan DECHARGE |    n_dechar    |\
+|  Gabriel THUET   |    g_thuet     |\
+|  Baptiste LECHAT |    b_lechat    |\
+
 
 ## Le projet
 
