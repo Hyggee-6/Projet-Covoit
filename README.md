@@ -1,9 +1,3 @@
-
-| Ian TORNIER | i_tornie
-| Nathan DECHARGE | n_dechar
-| Gabriel THUET | g_thuet
-| Baptiste | b_lechat
-
 # Covoit'ISEN
 
 Application de covoiturage pour les étudiants de l'ISEN.
