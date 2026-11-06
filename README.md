@@ -68,3 +68,5 @@ bin/cake seeds run DatabaseSeed
 bin/cake server
 
 # L'application est accessible à l'adresse : http://localhost:8765
+
+#Figma terminé : https://www.figma.com/design/FGOpNOLRD4UDdjn64y3XAK/Untitled?node-id=0-1&t=UCdxk2UqgoLzNgbH-1
