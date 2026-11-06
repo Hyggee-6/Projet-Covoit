@@ -190,6 +190,7 @@ Mailer::setConfig(Configure::consume('Email'));
 Log::setConfig(Configure::consume('Log'));
 Security::setSalt(Configure::read('Security.salt') ?: env('SECURITY_SALT', bin2hex(random_bytes(32))));
 
+
 /*
  * Setup detectors for mobile and tablet.
  * If you don't use these checks you can safely remove this code
