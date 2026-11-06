@@ -69,6 +69,9 @@ return function (RouteBuilder $routes): void {
 
         #Route pour lancer la recherche de trajets
         $builder->connect('/trajets/rechercher', ['controller' => 'Trajets', 'action' => 'rechercher']);
+        $builder->connect('/connexion/deconnexion', ['controller' => 'Connexion', 'action' => 'logout']);
+        $builder->connect('/trajets/mes-trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']);
+        $builder->connect('/profil', ['controller' => 'Users', 'action' => 'profile']);
 
         #Routes pour les actions sur les trajets
         $builder->connect('/trajets/proposer', ['controller' => 'Trajets', 'action' => 'proposer']);
