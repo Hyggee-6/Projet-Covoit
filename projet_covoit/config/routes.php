@@ -56,7 +56,7 @@ return function (RouteBuilder $routes): void {
          * to use (in this case, templates/Pages/home.php)...
          */
         #Toutes les routes pour la page de connextion
-        $builder->connect('/', ['controller' => 'Connexion', 'action' => 'index']);
+        $builder->connect('/', ['controller' => 'Connexion', 'action' => 'home']);
         $builder->connect('/connexion/envoyer-code', ['controller' => 'Connexion', 'action' => 'sendCode'])
         ->setMethods(['POST']);
         $builder->connect('/connexion/verifier', ['controller' => 'Connexion', 'action' => 'verify']);
