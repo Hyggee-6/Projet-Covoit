@@ -59,7 +59,7 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/', ['controller' => 'Connexion', 'action' => 'home']);
         $builder->connect('/connexion/envoyer-code', ['controller' => 'Connexion', 'action' => 'sendCode'])
         ->setMethods(['POST']);
-        $builder->connect('/connexion/verifier', ['controller' => 'Connexion', 'action' => 'verify']);
+        $builder->connect('/connexion/verifier', ['controller' => 'Connexion', 'action' => 'verifier']);
         $builder->connect('/connexion/valider-code', ['controller' => 'Connexion', 'action' => 'validateCode'])
         ->setMethods(['POST']);
         $builder->connect('/accueil', ['controller' => 'Accueil', 'action' => 'gotomain']);
