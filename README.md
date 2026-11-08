@@ -59,10 +59,7 @@ cp config/app_local.example.php config/app_local.php
 # (modifier les paramètres de connexion)
 
 # Créer la base de données et les tables
-bin/cake migrations migrate
-
-# Remplir la base avec des données de test
-bin/cake seeds run DatabaseSeed
+sqlite3 database/covoit_bdd.sqlite < database/covoit_bdd.sql
 
 # Lancer le serveur de développement
 bin/cake server
