@@ -1,0 +1,48 @@
+.bandeau {
+    background: #0b3d91;
+    color: white;
+    padding: 12px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.bandeau-gauche { display: flex; align-items: center; gap: 25px; }
+.logo { color: white; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+.btn-trajet {
+    background: white;
+    color: #0b3d91;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Menu profil */
+.profil { position: relative; padding-bottom: 10px; margin-bottom: -10px; }
+.profil-icone { font-size: 1.8rem; cursor: pointer; }
+.profil-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: white;
+    min-width: 220px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+.profil:hover .profil-menu { display: block; }
+.profil-menu a, .profil-menu button, .profil-email {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.profil-email { font-size: 0.8rem; color: #888; border-bottom: 1px solid #eee; }
+.profil-menu a:hover, .profil-menu button:hover { background: #f0f0f0; }

@@ -15,4 +15,10 @@ class AccueilController extends AppController
         // On utilise le layout "site" (celui avec le bandeau)
         $this->viewBuilder()->setLayout('accueil');
     }
+    public function logout()
+    {
+        $this->request->allowMethod(['post']);
+        $this->request->getSession()->destroy();
+        return $this->redirect(['controller' => 'Connexion', 'action' => 'home']);
+    }
 }

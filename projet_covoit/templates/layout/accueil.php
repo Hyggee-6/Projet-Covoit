@@ -3,12 +3,28 @@
 <head>
     <meta charset="utf-8">
     <title>Covoit'ISEN</title>
-    <?= $this->Html->css('style') ?>
+    <?= $this->Html->css('accueil') ?>
 </head>
 <body>
     <header class="bandeau">
-        <h1>Covoit'ISEN</h1>
-        <span>Connecté : <?= h($this->request->getSession()->read('Auth.email')) ?></span>
+        <div class="bandeau-gauche">
+            <?= $this->Html->link("Covoit'ISEN",
+                ['controller' => 'Accueil', 'action' => 'gotomain'],
+                ['class' => 'logo']) ?>
+
+            <?= $this->Html->link('+ Créer un trajet',
+                ['controller' => 'Trajets', 'action' => 'creer'],
+                ['class' => 'btn-trajet']) ?>
+        </div>
+
+        <div class="profil">
+            <span class="profil-icone">LOGO PROFIL</span>
+            <div class="profil-menu">
+                <span class="profil-email"><?= h($this->request->getSession()->read('Auth.email')) ?></span>
+                <?= $this->Html->link('Mon profil', ['controller' => 'Accueil', 'action' => 'gotomain']) ?>
+                <?= $this->Form->postLink('Déconnexion', ['controller' => 'Accueil', 'action' => 'logout']) ?>
+            </div>
+        </div>
     </header>
 
     <main>
