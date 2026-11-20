@@ -12,7 +12,7 @@
                 ['controller' => 'Accueil', 'action' => 'gotomain'],
                 ['class' => 'logo']) ?>
 
-            <?= $this->Html->link('+ Créer un trajet',
+            <?= $this->Html->link('Créer un trajet',
                 ['controller' => 'Trajets', 'action' => 'creer'],
                 ['class' => 'btn-trajet']) ?>
         </div>
