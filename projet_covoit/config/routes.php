@@ -66,7 +66,7 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/profil', ['controller' => 'Accueil', 'action' => 'profil']);
         
         #Les routes pour naviguer sur le site
-        $builder->connect('/trajets/proposer', ['controller' => 'Trajets', 'action' => 'proposer']);
+        $builder->connect('/trajets/creer', ['controller' => 'Trajets', 'action' => 'creer']);
 
         #Route pour lancer la recherche de trajets
         $builder->connect('/trajets/rechercher', ['controller' => 'Trajets', 'action' => 'rechercher']);
@@ -75,10 +75,11 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/profil', ['controller' => 'Users', 'action' => 'profile']);
 
         #Routes pour les actions sur les trajets
-        $builder->connect('/trajets/proposer', ['controller' => 'Trajets', 'action' => 'proposer']);
-        $builder->connect('/trajets/voir/{id}', ['controller' => 'Trajets', 'action' => 'voir'])->setPass(['id']);
-        $builder->connect('/trajets/modifier/{id}', ['controller' => 'Trajets', 'action' => 'modifier'])->setPass(['id']);
-        $builder->connect('/trajets/supprimer/{id}', ['controller' => 'Trajets', 'action' => 'supprimer'])->setPass(['id'])->setMethods(['POST', 'DELETE']);
+        $builder->connect('/trajets/mes-trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']);
+        $builder->connect('/trajets/modifier/{id}', ['controller' => 'Trajets', 'action' => 'modifier'])
+            ->setPatterns(['id' => '\d+'])->setPass(['id']);
+        $builder->connect('/trajets/supprimer/{id}', ['controller' => 'Trajets', 'action' => 'supprimer'])
+            ->setPatterns(['id' => '\d+'])->setPass(['id']);
 
 
 

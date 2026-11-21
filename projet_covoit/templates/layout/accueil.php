@@ -25,6 +25,7 @@
                 <span class="profil-email"><?= h($this->request->getSession()->read('Auth.email')) ?></span>
                 <?php//lien vers le profil et la déconnexion?>
                 <?= $this->Html->link('Mon profil', ['controller' => 'Accueil', 'action' => 'profil']) ?>
+                <?= $this->Html->link('Mes trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']) ?>
                 <?= $this->Form->postLink('Déconnexion', ['controller' => 'Accueil', 'action' => 'logout']) ?>
             </div>
         </div>
