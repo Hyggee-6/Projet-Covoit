@@ -4,7 +4,7 @@
 <p>Entre ton adresse ISEN pour recevoir un code de connexion.</p>
 
 <?= $this->Flash->render() ?>
-
+<?php//ouvre le formulaire et envoie les données à la fonction sendCode?>
 <?= $this->Form->create(null, ['url' => ['action' => 'sendCode']]) ?>
     <?= $this->Form->control('email', [
         'label' => 'Adresse e-mail ISEN',
