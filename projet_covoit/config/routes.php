@@ -63,6 +63,7 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/connexion/valider-code', ['controller' => 'Connexion', 'action' => 'validateCode'])
         ->setMethods(['POST']);
         $builder->connect('/accueil', ['controller' => 'Accueil', 'action' => 'gotomain']);
+        $builder->connect('/profil', ['controller' => 'Accueil', 'action' => 'profil']);
         
         #Les routes pour naviguer sur le site
         $builder->connect('/trajets/proposer', ['controller' => 'Trajets', 'action' => 'proposer']);

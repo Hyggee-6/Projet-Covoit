@@ -1,4 +1,4 @@
-<?= $this->Html->css('style') ?>
+<?= $this->Html->css('home') ?>
 
 <h1>Covoit'ISEN</h1>
 <p>Entre ton adresse ISEN pour recevoir un code de connexion.</p>

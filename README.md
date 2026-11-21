@@ -24,18 +24,13 @@ Covoit'ISEN est une plateforme de covoiturage dédiée aux étudiants de l'ISEN.
   - Création et publication d'annonces de trajet (conducteur)
   - Recherche et filtrage des trajets disponibles (passager)
   - Réservation de places dans un trajet
-  - Système de messagerie entre conducteurs et passagers
 
 - **Souhaitable**
   - Notifications pour les nouveaux messages et réservations
-  - Système de notation entre utilisateurs
   - Historique des trajets effectués
-  - Filtrage par campus de départ/d'arrivée
 
 - **Bonus**
   - Intégration avec l'emploi du temps ISEN
-  - Trajets récurrents (ex: tous les lundis)
-  - Paiement en ligne sécurisé
   - Carte interactive pour visualiser les trajets
 
 ---

@@ -24,7 +24,7 @@
                 <?php//affiche l'email de l'utilisateur connecté?>
                 <span class="profil-email"><?= h($this->request->getSession()->read('Auth.email')) ?></span>
                 <?php//lien vers le profil et la déconnexion?>
-                <?= $this->Html->link('Mon profil', ['controller' => 'Accueil', 'action' => 'gotomain']) ?>
+                <?= $this->Html->link('Mon profil', ['controller' => 'Accueil', 'action' => 'profil']) ?>
                 <?= $this->Form->postLink('Déconnexion', ['controller' => 'Accueil', 'action' => 'logout']) ?>
             </div>
         </div>
