@@ -54,6 +54,8 @@ cp config/app_local.example.php config/app_local.php
 # (modifier les paramètres de connexion)
 
 # Créer la base de données et les tables
+sudo apt install sqlite3
+sudo apt install php-sqlite3
 sqlite3 database/covoit_bdd.sqlite < database/covoit_bdd.sql
 
 # Lancer le serveur de développement
