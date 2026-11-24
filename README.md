@@ -1,8 +1,5 @@
 # Covoit'ISEN
 
-Serveur pour projet Git & Framework : 10.30.58.52
-Mdp : fsZp8o8HGfW4pWNzH4zu
-
 Application de covoiturage pour les étudiants de l'ISEN.
 
 ---
