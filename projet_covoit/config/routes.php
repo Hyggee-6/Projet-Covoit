@@ -63,13 +63,11 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/connexion/valider-code', ['controller' => 'Connexion', 'action' => 'validateCode'])
         ->setMethods(['POST']);
         $builder->connect('/accueil', ['controller' => 'Accueil', 'action' => 'gotomain']);
-        $builder->connect('/profil', ['controller' => 'Accueil', 'action' => 'profil']);
         
         #Les routes pour naviguer sur le site
         $builder->connect('/trajets/creer', ['controller' => 'Trajets', 'action' => 'creer']);
         $builder->connect('/connexion/deconnexion', ['controller' => 'Connexion', 'action' => 'logout']);
         $builder->connect('/trajets/mes-trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']);
-        $builder->connect('/profil', ['controller' => 'Users', 'action' => 'profile']);
 
         #Route pour lancer la recherche de trajets
         $builder->connect('/trajets/rechercher', ['controller' => 'Trajets', 'action' => 'rechercher']);

@@ -43,13 +43,4 @@ class AccueilController extends AppController
         $this->request->getSession()->destroy();
         return $this->redirect(['controller' => 'Connexion', 'action' => 'home']);
     }
-    public function profil()
-    {
-        //verifie si l'utilisateur est connecté, sinon redirige vers la page de connexion
-        if (!$this->request->getSession()->read('Auth.user_id')) {
-            return $this->redirect(['controller' => 'Accueil', 'action' => 'profil']);
-        }
-        //met le layout accueil si connecté
-        $this->viewBuilder()->setLayout('accueil');
-    }
 }
