@@ -1,3 +1,5 @@
+<?= $this->Html->css('recherche') ?> 
+<div class="recherche">
 <h2>Rechercher un trajet</h2>
 
 <?php?>
@@ -5,16 +7,16 @@
     <?= $this->Form->control('depart', [
         'label' => 'Lieu de départ',
         'required' => false,
-        'placeholder' => 'ex : nantes',
+        'placeholder' => 'ex : Nantes',
         'pattern' => '[a-z \-]*',
-        'title' => 'Minuscules et sans accent (ex : saint-malo)',
+        'title' => 'Minuscules et sans accent (ex : Saint-Malo)',
     ]) ?>
     <?= $this->Form->control('arrivee', [
         'label' => 'Lieu d\'arrivée',
         'required' => false,
-        'placeholder' => 'ex : rennes',
+        'placeholder' => 'ex : Rennes',
         'pattern' => '[a-z \-]*',
-        'title' => 'Minuscules et sans accent (ex : saint-malo)',
+        'title' => 'Minuscules et sans accent (ex : Saint-Malo)',
     ]) ?>
     <small>Écris les villes en minuscules et sans accent.</small>
     <?= $this->Form->control('heure', ['label' => 'Départ à partir de', 'type' => 'datetime-local', 'required' => false]) ?>
@@ -31,3 +33,4 @@
         (<?= $trip->seats ?> places)
     </p>
 <?php endforeach; ?>
+</div>
