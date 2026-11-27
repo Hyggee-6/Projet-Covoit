@@ -13,6 +13,14 @@ return static function (RouteBuilder $routes): void {
         $builder->get('/bookings/mine', ['controller' => 'Bookings', 'action' => 'mine']);
         $builder->get('/bookings/mine/{id}', ['controller' => 'Bookings', 'action' => 'mineDetail'])
             ->setPatterns(['id' => '[1-9][0-9]*'])->setPass(['id']);
+        $builder->post('/trips', ['controller' => 'Trips', 'action' => 'create']);
+        $builder->patch('/trips/{id}', ['controller' => 'Trips', 'action' => 'update'])
+            ->setPatterns(['id' => '[1-9][0-9]*'])->setPass(['id']);
+        $builder->delete('/trips/{id}', ['controller' => 'Trips', 'action' => 'remove'])
+            ->setPatterns(['id' => '[1-9][0-9]*'])->setPass(['id']);
+        $builder->post('/bookings', ['controller' => 'Bookings', 'action' => 'create']);
+        $builder->delete('/bookings/{id}', ['controller' => 'Bookings', 'action' => 'cancel'])
+            ->setPatterns(['id' => '[1-9][0-9]*'])->setPass(['id']);
         // La recherche publique de trajets sera ajoutée par son responsable ici.
     });
     $routes->get('/doc', ['controller' => 'ApiDocumentation', 'action' => 'index']);
