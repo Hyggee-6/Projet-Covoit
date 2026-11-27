@@ -69,12 +69,12 @@ class TripsTable extends Table
         $validator
             ->scalar('departure_city')
             ->requirePresence('departure_city', 'create')
-            ->notEmptyString('departure_city');
+            ->notEmptyString('departure_city')->maxLength('departure_city', 255);
 
         $validator
             ->scalar('arrival_city')
             ->requirePresence('arrival_city', 'create')
-            ->notEmptyString('arrival_city');
+            ->notEmptyString('arrival_city')->maxLength('arrival_city', 255);
 
         $validator
             ->dateTime('departure_time')
@@ -89,11 +89,11 @@ class TripsTable extends Table
         $validator
             ->integer('seats')
             ->requirePresence('seats', 'create')
-            ->notEmptyString('seats');
+            ->notEmptyString('seats')->range('seats', [1, 8], 'Choisissez entre 1 et 8 places.');
 
         $validator
             ->integer('driver_id')
-            ->notEmptyString('driver_id');
+            ->requirePresence('driver_id', 'create')->notEmptyString('driver_id');
 
         return $validator;
     }
@@ -108,6 +108,23 @@ class TripsTable extends Table
     public function buildRules(RulesChecker $rules): RulesChecker
     {
         $rules->add($rules->existsIn(['driver_id'], 'Drivers'), ['errorField' => 'driver_id']);
+
+        $rules->add(function ($trip): bool {
+            return $trip->departure_time !== null && $trip->arrival_time !== null
+                && $trip->arrival_time > $trip->departure_time;
+        }, 'chronologicalTimes', [
+            'errorField' => 'arrival_time', 'message' => 'L’arrivée doit être après le départ.',
+        ]);
+        $rules->addUpdate(function ($trip): bool {
+            return (int)$trip->seats >= $this->Bookings->reservedSeats((int)$trip->id);
+        }, 'capacity', [
+            'errorField' => 'seats', 'message' => 'La capacité ne peut pas être inférieure aux places réservées.',
+        ]);
+        $rules->addDelete(function ($trip): bool {
+            return !$this->Bookings->exists(['trip_id' => $trip->id]);
+        }, 'noBookings', [
+            'errorField' => 'id', 'message' => 'Impossible : des passagers ont déjà réservé ce trajet.',
+        ]);
 
         return $rules;
     }

@@ -1,11 +1,13 @@
 'use strict';
 
-// Les requêtes utilisent la session de connexion existante, sans jeton dans le JavaScript.
+// Les écritures transmettent le jeton CSRF fourni par le serveur, sans lire le cookie HttpOnly.
 document.querySelectorAll('.api-endpoint').forEach((section) => {
     const button = section.querySelector('.api-test');
     const status = section.querySelector('.api-status');
     const output = section.querySelector('.api-output');
     const idInput = section.querySelector('.api-id');
+    const method = section.dataset.method || 'GET';
+    const bodyInput = section.querySelector('.api-body');
 
     button.addEventListener('click', async () => {
         let url = section.dataset.endpoint;
@@ -20,12 +22,39 @@ document.querySelectorAll('.api-endpoint').forEach((section) => {
             url = url.replace('__ID__', encodeURIComponent(id));
         }
 
+        const headers = { Accept: 'application/json' };
+        let body;
+        if (method !== 'GET') {
+            const csrf = section.closest('.api-doc').dataset.csrf;
+            if (!csrf) {
+                status.textContent = 'Jeton CSRF absent. Rechargez la page.';
+                return;
+            }
+            headers['X-CSRF-Token'] = csrf;
+            if (bodyInput) {
+                try {
+                    const parsed = JSON.parse(bodyInput.value);
+                    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                        throw new Error('Un objet JSON est attendu.');
+                    }
+                    body = JSON.stringify(parsed);
+                    headers['Content-Type'] = 'application/json';
+                } catch (error) {
+                    status.textContent = `Corps JSON invalide : ${error.message}`;
+                    return;
+                }
+            }
+            if (!window.confirm(`${method} ${url} — Modifier réellement la base ?`)) {
+                return;
+            }
+        }
         button.disabled = true;
         status.textContent = 'Requête en cours…';
         try {
             const response = await fetch(url, {
-                method: 'GET',
-                headers: { Accept: 'application/json' },
+                method,
+                headers,
+                body,
                 credentials: 'same-origin',
                 cache: 'no-store',
             });

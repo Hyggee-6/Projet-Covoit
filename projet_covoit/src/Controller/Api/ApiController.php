@@ -35,15 +35,31 @@ abstract class ApiController extends AppController
         return $user;
     }
 
-    protected function success(array $data): void
+    protected function success(array $data, int $status = 200): void
     {
+        $this->setResponse($this->getResponse()->withStatus($status));
         $this->set(['data' => $data, 'error' => null]);
     }
 
-    protected function failure(int $status, string $code, string $message): void
+    protected function failure(int $status, string $code, string $message, array $details = []): void
     {
         $this->setResponse($this->getResponse()->withStatus($status));
-        $this->set(['data' => null, 'error' => ['code' => $code, 'message' => $message]]);
+        $error = ['code' => $code, 'message' => $message];
+        if ($details !== []) {
+            $error['details'] = $details;
+        }
+        $this->set(['data' => null, 'error' => $error]);
+    }
+
+    // Les champs d'identité, les associations et les timestamps sont exclusivement gérés côté serveur.
+    protected function writeData(array $allowed): ?array
+    {
+        $body = $this->getRequest()->getData();
+        if (!is_array($body) || $body === [] || array_diff(array_keys($body), $allowed)) {
+            $this->failure(422, 'INVALID_DATA', 'Le corps doit contenir uniquement les champs autorisés.');
+            return null;
+        }
+        return $body;
     }
 
     // Liste explicite des champs : aucune association utilisateur ou donnée secrète n'est sérialisée.

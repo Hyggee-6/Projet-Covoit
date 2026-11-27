@@ -5,3 +5,4 @@
 .api-doc button:disabled { opacity: .6; cursor: wait; }
 .api-doc input { width: 7rem; padding: .4rem; margin-right: .5rem; }
 .api-doc code { overflow-wrap: anywhere; }
+.api-doc .api-body { display: block; width: 100%; box-sizing: border-box; padding: .6rem; font-family: monospace; }
