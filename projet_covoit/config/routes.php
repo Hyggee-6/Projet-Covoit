@@ -80,6 +80,10 @@ return function (RouteBuilder $routes): void {
             ->setPatterns(['id' => '\d+'])->setPass(['id']);
         $builder->connect('/trajets/supprimer/{id}', ['controller' => 'Trajets', 'action' => 'supprimer'])
             ->setPatterns(['id' => '\d+'])->setPass(['id']);
+        $builder->connect('/trajets/voir/{id}', ['controller' => 'Trajets', 'action' => 'voir'])
+            ->setPatterns(['id' => '\d+'])->setPass(['id']);
+        $builder->connect('/trajets/reserver/{id}', ['controller' => 'Trajets', 'action' => 'reserver'])
+            ->setPatterns(['id' => '\d+'])->setPass(['id']);
 
 
 
