@@ -3,7 +3,7 @@
 <h1>Covoit'ISEN</h1>
 <small>Appli réservée aux membres de l'ISEN</small>
 
-<p>Entre ton adresse ISEN pour recevoir un code de connexion.</p>
+<p>Entre ton adresse e-mail Outlook ISEN pour recevoir ton code de connexion.</p>
 
 <?= $this->Flash->render() ?>
 <?php // ouvre le formulaire et envoie les données à la fonction sendCode ?>
