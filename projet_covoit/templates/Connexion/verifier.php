@@ -3,7 +3,10 @@
 
 <?= $this->Flash->render() ?>
 <?php//ouvre le formulaire et envoie les données à la fonction validateCode?>
-<?= $this->Form->create(null, ['url' => ['action' => 'validateCode']]) ?>
+<?= $this->Form->create(null, [
+    'url' => '/connexion/valider-code',
+    'type' => 'post'
+]) ?>
     <?= $this->Form->control('otp', ['label' => 'Code à 6 chiffres', 'maxlength' => 6]) ?>
     <?= $this->Form->button('Valider') ?>
 <?= $this->Form->end() ?>

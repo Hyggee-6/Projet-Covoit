@@ -7,7 +7,10 @@
 
 <?= $this->Flash->render() ?>
 <?php // ouvre le formulaire et envoie les données à la fonction sendCode ?>
-<?= $this->Form->create(null, ['url' => ['action' => 'sendCode']]) ?>
+<?= $this->Form->create(null, [
+    'url' => '/connexion/envoyer-code',
+    'type' => 'post'
+]) ?>
     <?= $this->Form->control('email', [
         'label' => 'Adresse e-mail ISEN',
         'placeholder' => 'prenom.nom@isen-ouest.yncrea.fr',
