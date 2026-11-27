@@ -1,0 +1,102 @@
+.retour {
+    display: block;
+    max-width: 440px;
+    margin: 24px auto 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+    color: #777;
+    text-decoration: none;
+}
+
+.retour:hover {
+    color: #111;
+    text-decoration: underline;
+}
+
+.fiche-trajet {
+    max-width: 440px;
+    margin: 16px auto 48px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    color: #111;
+}
+
+.fiche-trajet h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+.fiche-trajet p {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+.fiche-trajet strong {
+    color: #111;
+    font-weight: 600;
+}
+
+/* Formulaire de réservation */
+.fiche-trajet form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.fiche-trajet .input {
+    margin-bottom: 16px;
+}
+
+.fiche-trajet label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #111;
+}
+
+.fiche-trajet input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #111;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.fiche-trajet input:focus {
+    outline: none;
+    border-color: #111;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, .08);
+}
+
+.fiche-trajet button {
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    background: #111;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.fiche-trajet button:hover {
+    background: #333;
+}

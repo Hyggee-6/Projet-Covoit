@@ -1,3 +1,4 @@
+<?= $this->Html->css('voir') ?>
 <?= $this->Html->link('← Retour', ['controller' => 'Accueil', 'action' => 'gotomain'], ['class' => 'retour']) ?>
 
 <div class="fiche-trajet">

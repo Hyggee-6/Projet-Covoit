@@ -1,0 +1,109 @@
+.mes-trajets {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 48px;
+    box-sizing: border-box;
+    color: #111;
+}
+
+.mes-trajets h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 24px;
+}
+
+.mes-trajets h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 12px;
+}
+
+/* Deux colonnes côte à côte */
+.deux-colonnes {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.colonne {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* Carte d'un trajet */
+.carte {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+}
+
+.mes-trajets p {
+    margin: 0 0 6px;
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.4;
+}
+
+/* Message "aucun trajet" */
+.colonne > p {
+    font-size: 0.9rem;
+}
+
+.carte .carte-titre {
+    margin-bottom: 8px;
+}
+
+.carte-titre a {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111;
+    text-decoration: none;
+}
+
+.carte-titre a:hover {
+    text-decoration: underline;
+}
+
+/* Boutons d'actions */
+.carte-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.carte-actions form {
+    margin: 0;
+}
+
+.carte-actions a {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #111;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+
+.carte-actions a:hover {
+    background: #f5f5f5;
+    border-color: #111;
+}
+
+/* Sur mobile : une colonne */
+@media (max-width: 700px) {
+    .deux-colonnes {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .colonne {
+        width: 100%;
+    }
+}
