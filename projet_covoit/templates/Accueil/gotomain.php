@@ -7,16 +7,16 @@
     <?= $this->Form->control('depart', [
         'label' => 'Lieu de départ',
         'required' => false,
-        'placeholder' => 'ex : Nantes',
+        'placeholder' => 'ex : nantes',
         'pattern' => '[a-z \-]*',
-        'title' => 'Minuscules et sans accent (ex : Saint-Malo)',
+        'title' => 'Minuscules et sans accent (ex : saint-Malo)',
     ]) ?>
     <?= $this->Form->control('arrivee', [
         'label' => 'Lieu d\'arrivée',
         'required' => false,
-        'placeholder' => 'ex : Rennes',
+        'placeholder' => 'ex : rennes',
         'pattern' => '[a-z \-]*',
-        'title' => 'Minuscules et sans accent (ex : Saint-Malo)',
+        'title' => 'Minuscules et sans accent (ex : saint-Malo)',
     ]) ?>
     <small>Écris les villes en minuscules et sans accent.</small>
     <?= $this->Form->control('heure', ['label' => 'Départ à partir de', 'type' => 'datetime-local', 'required' => false]) ?>
