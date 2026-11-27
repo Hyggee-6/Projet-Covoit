@@ -48,8 +48,6 @@ return function (RouteBuilder $routes): void {
      * `{action}` markers.
      */
     $routes->setRouteClass(DashedRoute::class);
-    // Routes de l’API JSON et documentation
-    (require __DIR__ . '/api_routes.php')($routes);
 
     $routes->scope('/', function (RouteBuilder $builder): void {
         /*
@@ -70,12 +68,14 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/trajets/creer', ['controller' => 'Trajets', 'action' => 'creer']);
         $builder->connect('/connexion/deconnexion', ['controller' => 'Connexion', 'action' => 'logout']);
         $builder->connect('/trajets/mes-trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']);
+        $builder->connect('/profil', ['controller' => 'Users', 'action' => 'profile']);
+        $builder->connect('/profil', ['controller' => 'Accueil', 'action' => 'profil']);
+        $builder->connect('/trajets/mes-trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']);
 
         #Route pour lancer la recherche de trajets
         $builder->connect('/trajets/rechercher', ['controller' => 'Trajets', 'action' => 'rechercher']);
 
         #Routes pour les actions sur les trajets
-        $builder->connect('/trajets/mes-trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']);
         $builder->connect('/trajets/modifier/{id}', ['controller' => 'Trajets', 'action' => 'modifier'])
             ->setPatterns(['id' => '\d+'])->setPass(['id']);
         $builder->connect('/trajets/supprimer/{id}', ['controller' => 'Trajets', 'action' => 'supprimer'])

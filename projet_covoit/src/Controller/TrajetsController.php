@@ -7,24 +7,29 @@ class TrajetsController extends AppController
 {
     public function creer()
     {
+        //Vérifie si l'utilisateur est connecté, sinon redirige vers la page de connexion
         $session = $this->request->getSession();
         if (!$session->read('Auth.user_id')) {
             return $this->redirect(['controller' => 'Connexion', 'action' => 'home']);
         }
         $this->viewBuilder()->setLayout('accueil');
 
+        //Création d'un nouveau trajet
         $trips = $this->fetchTable('Trips');
         $trip = $trips->newEmptyEntity();
 
+        // Si le formulaire est soumis, on tente de sauvegarder le trajet
         if ($this->request->is('post')) {
             $data = $this->request->getData();
             $data['driver_id'] = $session->read('Auth.user_id'); // jamais celui du formulaire
 
+            // On crée une entité Trip à partir des données du formulaire
             $trip = $trips->newEntity($data, [
                 'fields' => ['departure_city', 'arrival_city', 'departure_time', 'arrival_time', 'seats', 'driver_id'],
                 'associated' => [],
             ]);
 
+            // On tente de sauvegarder le trajet
             if (!$trip->getErrors() && $trips->save($trip)) {
                 $this->Flash->success('Trajet ajouté !');
                 return $this->redirect(['controller' => 'Accueil', 'action' => 'gotomain']);
@@ -34,7 +39,7 @@ class TrajetsController extends AppController
 
         $this->set(compact('trip'));
     }
-            // Liste des trajets que j'ai créés
+    // Liste des trajets que j'ai créés
     public function mesTrajets()
     {
         $uid = $this->request->getSession()->read('Auth.user_id');
@@ -43,14 +48,14 @@ class TrajetsController extends AppController
         }
         $this->viewBuilder()->setLayout('accueil');
 
-        // 1. Les trajets que j'ai créés (je suis le conducteur)
+        //Les trajets que j'ai créés
         $mesTrajets = $this->fetchTable('Trips')->find()
             ->contain(['Bookings'])
             ->where(['Trips.driver_id' => $uid])
             ->orderBy(['Trips.departure_time' => 'DESC'])
             ->all();
 
-        // 2. Les trajets que j'ai réservés (je suis le passager)
+        //Les trajets que j'ai réservés
         $mesReservations = $this->fetchTable('Bookings')->find()
             ->contain(['Trips' => ['Drivers']])
             ->where(['Bookings.passenger_id' => $uid])
@@ -76,11 +81,13 @@ class TrajetsController extends AppController
             ->contain(['Bookings'])
             ->first();
 
+        // Si le trajet n'existe pas ou ne m'appartient pas, on redirige vers mes trajets
         if (!$trip) {
             $this->Flash->error('Trajet introuvable.');
             return $this->redirect(['action' => 'mesTrajets']);
         }
 
+        // Si le formulaire est soumis, on tente de sauvegarder les modifications
         if ($this->request->is(['post', 'put'])) {
             $trip = $trips->patchEntity($trip, $this->request->getData(), [
                 'fields' => ['departure_city', 'arrival_city', 'departure_time', 'arrival_time', 'seats'],
@@ -102,12 +109,14 @@ class TrajetsController extends AppController
         $this->request->allowMethod(['post']);
         $uid = $this->request->getSession()->read('Auth.user_id');
 
+        // Le trajet doit m'appartenir, sinon on refuse
         $trips = $this->fetchTable('Trips');
         $trip = $trips->find()
             ->where(['Trips.id' => $id, 'Trips.driver_id' => $uid])
             ->contain(['Bookings'])
             ->first();
 
+        // Si le trajet n'existe pas ou ne m'appartient pas, on redirige vers mes trajets sinon suppression
         if (!$trip) {
             $this->Flash->error('Trajet introuvable.');
         } elseif ($trips->delete($trip)) {
@@ -141,7 +150,7 @@ class TrajetsController extends AppController
         $prises = collection($trip->bookings)->sumOf('seats');
         $restantes = $trip->seats - $prises;
 
-        // Est-ce que j'ai déjà réservé ce trajet ?
+        // Est-ce que j'ai déjà réservé ce trajet
         $dejaReserve = collection($trip->bookings)->some(fn($b) => $b->passenger_id == $uid);
 
         $this->set(compact('trip', 'restantes', 'dejaReserve', 'uid'));
