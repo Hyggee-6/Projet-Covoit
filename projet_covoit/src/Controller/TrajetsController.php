@@ -20,12 +20,10 @@ class TrajetsController extends AppController
             $data = $this->request->getData();
             $data['driver_id'] = $session->read('Auth.user_id'); // jamais celui du formulaire
 
-            $trip = $trips->newEntity($data);
-
-            // L'arrivée doit être après le départ
-            if ($trip->departure_time && $trip->arrival_time && $trip->arrival_time <= $trip->departure_time) {
-                $trip->setError('arrival_time', 'L\'arrivée doit être après le départ.');
-            }
+            $trip = $trips->newEntity($data, [
+                'fields' => ['departure_city', 'arrival_city', 'departure_time', 'arrival_time', 'seats', 'driver_id'],
+                'associated' => [],
+            ]);
 
             if (!$trip->getErrors() && $trips->save($trip)) {
                 $this->Flash->success('Trajet ajouté !');
@@ -88,15 +86,6 @@ class TrajetsController extends AppController
                 'fields' => ['departure_city', 'arrival_city', 'departure_time', 'arrival_time', 'seats'],
             ]);
 
-            // Pas moins de places que celles déjà réservées
-            $prises = collection($trip->bookings)->sumOf('seats');
-            if ((int)$trip->seats < $prises) {
-                $trip->setError('seats', "Il y a déjà $prises place(s) réservée(s).");
-            }
-            if ($trip->departure_time && $trip->arrival_time && $trip->arrival_time <= $trip->departure_time) {
-                $trip->setError('arrival_time', 'L\'arrivée doit être après le départ.');
-            }
-
             if (!$trip->getErrors() && $trips->save($trip)) {
                 $this->Flash->success('Trajet modifié !');
                 return $this->redirect(['action' => 'mesTrajets']);
@@ -121,13 +110,10 @@ class TrajetsController extends AppController
 
         if (!$trip) {
             $this->Flash->error('Trajet introuvable.');
-        } elseif (!empty($trip->bookings)) {
-            // La base interdit de supprimer un trajet qui a des réservations
-            $this->Flash->error('Impossible : des passagers ont déjà réservé ce trajet.');
         } elseif ($trips->delete($trip)) {
             $this->Flash->success('Trajet supprimé.');
         } else {
-            $this->Flash->error('Suppression impossible.');
+            $this->Flash->error(array_values($trip->getError('id'))[0] ?? 'Suppression impossible.');
         }
 
         return $this->redirect(['action' => 'mesTrajets']);
@@ -172,35 +158,26 @@ class TrajetsController extends AppController
 
         $trips = $this->fetchTable('Trips');
         $trip = $trips->find()->contain(['Bookings'])->where(['Trips.id' => $id])->first();
-        $places = (int)$this->request->getData('seats');
+        $places = $this->request->getData('seats');
 
         if (!$trip) {
             $this->Flash->error('Trajet introuvable.');
             return $this->redirect(['controller' => 'Accueil', 'action' => 'gotomain']);
         }
 
-        $restantes = $trip->seats - collection($trip->bookings)->sumOf('seats');
-        $dejaReserve = collection($trip->bookings)->some(fn($b) => $b->passenger_id == $uid);
-
-        if ($trip->driver_id == $uid) {
-            $this->Flash->error('Tu ne peux pas réserver ton propre trajet.');
-        } elseif ($dejaReserve) {
-            $this->Flash->error('Tu as déjà réservé ce trajet.');
-        } elseif ($places < 1 || $places > $restantes) {
-            $this->Flash->error('Nombre de places invalide.');
+        $bookings = $this->fetchTable('Bookings');
+        $booking = $bookings->newEntity([
+            'trip_id' => $trip->id,
+            'passenger_id' => $uid,
+            'seats' => $places,
+            'status' => 'confirmed',
+        ]);
+        if ($bookings->save($booking)) {
+            $this->Flash->success('Place réservée !');
         } else {
-            $bookings = $this->fetchTable('Bookings');
-            $booking = $bookings->newEntity([
-                'trip_id' => $trip->id,
-                'passenger_id' => $uid,
-                'seats' => $places,
-                'status' => 'confirmed',
-            ]);
-            if ($bookings->save($booking)) {
-                $this->Flash->success('Place réservée !');
-            } else {
-                $this->Flash->error('Réservation impossible.');
-            }
+            $errors = $booking->getErrors();
+            $first = reset($errors);
+            $this->Flash->error(is_array($first) ? (string)(reset($first) ?: 'Réservation impossible.') : 'Réservation impossible.');
         }
 
         return $this->redirect(['action' => 'voir', $id]);

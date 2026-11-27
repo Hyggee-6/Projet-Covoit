@@ -70,7 +70,7 @@ class BookingsTable extends Table
         $validator
             ->integer('seats')
             ->requirePresence('seats', 'create')
-            ->notEmptyString('seats');
+            ->notEmptyString('seats')->range('seats', [1, 8], 'Nombre de places invalide.');
 
         $validator
             ->scalar('status')
@@ -79,13 +79,19 @@ class BookingsTable extends Table
 
         $validator
             ->integer('trip_id')
-            ->notEmptyString('trip_id');
+            ->requirePresence('trip_id', 'create')->notEmptyString('trip_id');
 
         $validator
             ->integer('passenger_id')
-            ->notEmptyString('passenger_id');
+            ->requirePresence('passenger_id', 'create')->notEmptyString('passenger_id');
 
         return $validator;
+    }
+
+    // Le comportement existant compte toutes les réservations ; une annulation les supprime.
+    public function reservedSeats(int $tripId): int
+    {
+        return (int)collection($this->find()->where(['trip_id' => $tripId])->all())->sumOf('seats');
     }
 
     /**
@@ -99,6 +105,22 @@ class BookingsTable extends Table
     {
         $rules->add($rules->existsIn(['trip_id'], 'Trips'), ['errorField' => 'trip_id']);
         $rules->add($rules->existsIn(['passenger_id'], 'Passengers'), ['errorField' => 'passenger_id']);
+
+        $rules->addCreate(function ($booking): bool {
+            $trip = $this->Trips->find()->where(['Trips.id' => $booking->trip_id])->first();
+            return $trip !== null && (int)$trip->driver_id !== (int)$booking->passenger_id;
+        }, 'notOwnTrip', [
+            'errorField' => 'trip_id', 'message' => 'Tu ne peux pas réserver ton propre trajet.',
+        ]);
+        $rules->addCreate($rules->isUnique(['trip_id', 'passenger_id']), 'oneBookingPerTrip', [
+            'errorField' => 'passenger_id', 'message' => 'Tu as déjà réservé ce trajet.',
+        ]);
+        $rules->addCreate(function ($booking): bool {
+            $trip = $this->Trips->find()->where(['Trips.id' => $booking->trip_id])->first();
+            return $trip !== null && (int)$booking->seats <= (int)$trip->seats - $this->reservedSeats((int)$trip->id);
+        }, 'availableSeats', [
+            'errorField' => 'seats', 'message' => 'Il ne reste pas assez de places.',
+        ]);
 
         return $rules;
     }
