@@ -17,14 +17,18 @@
                 ['controller' => 'Trajets', 'action' => 'creer'],
                 ['class' => 'btn-trajet']) ?>
         </div>
-        <?php//lien vers le profil et le menu déroulant?>
+        <?php//icône du compte et menu déroulant?>
         <div class="profil">
-            <span class="profil-icone">LOGO PROFIL</span>
+            <span class="profil-icone" tabindex="0" role="button" aria-haspopup="true" aria-label="Menu du compte">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+                </svg>
+            </span>
             <div class="profil-menu">
                 <?php//affiche l'email de l'utilisateur connecté?>
                 <span class="profil-email"><?= h($this->request->getSession()->read('Auth.email')) ?></span>
-                <?php//lien vers le profil et la déconnexion?>
-                <?= $this->Html->link('Mon profil', ['controller' => 'Accueil', 'action' => 'profil']) ?>
+                <?php//liens vers mes trajets et la déconnexion?>
                 <?= $this->Html->link('Mes trajets', ['controller' => 'Trajets', 'action' => 'mesTrajets']) ?>
                 <?= $this->Form->postLink('Déconnexion', ['controller' => 'Accueil', 'action' => 'logout']) ?>
             </div>

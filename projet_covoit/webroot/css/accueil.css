@@ -19,7 +19,19 @@
 
 /* Menu profil */
 .profil { position: relative; padding-bottom: 10px; margin-bottom: -10px; }
-.profil-icone { font-size: 1.8rem; cursor: pointer; }
+.profil-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    cursor: pointer;
+    outline: none;
+}
+.profil-icone:hover, .profil:focus-within .profil-icone { background: rgba(255,255,255,0.3); }
 .profil-menu {
     display: none;
     position: absolute;
@@ -31,7 +43,8 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     z-index: 10;
 }
-.profil:hover .profil-menu { display: block; }
+/* Ouvert au survol ou au clic (focus) sur l'icône */
+.profil:hover .profil-menu, .profil:focus-within .profil-menu { display: block; }
 .profil-menu a, .profil-menu button, .profil-email {
     display: block;
     padding: 10px 15px;
@@ -46,3 +59,69 @@
 }
 .profil-email { font-size: 0.8rem; color: #888; border-bottom: 1px solid #eee; }
 .profil-menu a:hover, .profil-menu button:hover { background: #f0f0f0; }
+
+/* Page "Créer un trajet" */
+.trajet-page {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 32px 16px 48px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #111;
+}
+.trajet-page h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 24px;
+}
+.trajet-card {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    padding: 24px;
+}
+.trajet-card .input { margin-bottom: 16px; }
+.trajet-card .input:last-child { margin-bottom: 0; }
+.trajet-card label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #111;
+}
+.trajet-card input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    height: 42px;
+    padding: 0 12px;
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #111;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+.trajet-card input::placeholder { color: #9a9a9a; }
+.trajet-card input:focus {
+    outline: none;
+    border-color: #111;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+}
+.trajet-card .input.error input { border-color: #d32f2f; }
+.trajet-card .error-message { margin-top: 6px; font-size: 0.75rem; color: #d32f2f; }
+.trajet-card small { display: block; margin: -8px 0 16px; font-size: 0.75rem; color: #777; }
+.trajet-actions { text-align: center; margin-top: 24px; }
+.trajet-actions button {
+    padding: 11px 24px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    background: #111;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.trajet-actions button:hover { background: #333; }
