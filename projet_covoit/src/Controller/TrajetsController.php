@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use Cake\Mailer\Mailer;
+
 class TrajetsController extends AppController
 {
     public function creer()
@@ -166,7 +168,8 @@ class TrajetsController extends AppController
         }
 
         $trips = $this->fetchTable('Trips');
-        $trip = $trips->find()->contain(['Bookings'])->where(['Trips.id' => $id])->first();
+        // 'Drivers' ajouté : sans lui, $trip->driver est null
+        $trip = $trips->find()->contain(['Bookings', 'Drivers'])->where(['Trips.id' => $id])->first();
         $places = $this->request->getData('seats');
 
         if (!$trip) {
@@ -181,8 +184,23 @@ class TrajetsController extends AppController
             'seats' => $places,
             'status' => 'confirmed',
         ]);
+
         if ($bookings->save($booking)) {
             $this->Flash->success('Place réservée !');
+
+            // Mail au conducteur (seulement si on a son adresse)
+            if ($trip->driver && $trip->driver->email) {
+                try {
+                    (new Mailer('default'))
+                        ->setFrom(['baptiste.lechat@isen-ouest.yncrea.fr' => 'Covoit\'ISEN'])
+                        ->setTo($trip->driver->email)
+                        ->setSubject('Nouvelle réservation sur ton trajet')
+                        ->deliver('Un passager a réservé ' . $places . ' place(s) sur ton trajet '
+                            . $trip->departure_city . ' → ' . $trip->arrival_city . '.');
+                } catch (\Exception $e) {
+                    $this->Flash->error('Réservation faite, mais le mail n\'a pas pu partir : ' . $e->getMessage());
+                }
+            }
         } else {
             $errors = $booking->getErrors();
             $first = reset($errors);
@@ -190,5 +208,72 @@ class TrajetsController extends AppController
         }
 
         return $this->redirect(['action' => 'voir', $id]);
+    }
+    // Annuler une de mes réservations
+    public function annuler($id)
+    {
+        $this->request->allowMethod(['post']);
+
+        // Il faut être connecté
+        $session = $this->request->getSession();
+        $uid = $session->read('Auth.user_id');
+        if (!$uid) {
+            return $this->redirect(['controller' => 'Connexion', 'action' => 'home']);
+        }
+
+        // La réservation doit être la mienne, sinon on refuse
+        $bookings = $this->fetchTable('Bookings');
+        $booking = $bookings->find()
+            ->contain(['Trips' => ['Drivers']])
+            ->where(['Bookings.id' => $id, 'Bookings.passenger_id' => $uid])
+            ->first();
+
+        if (!$booking) {
+            $this->Flash->error('Réservation introuvable.');
+            return $this->redirect(['action' => 'mesTrajets']);
+        }
+
+        if (!$bookings->delete($booking)) {
+            $this->Flash->error('Annulation impossible.');
+            return $this->redirect(['action' => 'mesTrajets']);
+        }
+
+        $this->Flash->success('Réservation annulée.');
+
+        // Texte commun aux deux mails
+        $trajet = $booking->trip->departure_city . ' → ' . $booking->trip->arrival_city;
+
+        // Mail au conducteur
+        $this->envoyerMail(
+            $booking->trip->driver->email ?? null,
+            'Réservation annulée',
+            'Un passager a annulé ' . $booking->seats . ' place(s) sur ton trajet ' . $trajet . '.'
+        );
+
+        // Mail de confirmation à celui qui a annulé
+        $this->envoyerMail(
+            $session->read('Auth.email'),
+            'Annulation confirmée',
+            'Ta réservation de ' . $booking->seats . ' place(s) sur le trajet ' . $trajet . ' a bien été annulée.'
+        );
+
+        return $this->redirect(['action' => 'mesTrajets']);
+    }
+
+    // Envoie un mail simple. Si ça échoue, on ignore : l'annulation est déjà faite.
+    private function envoyerMail(?string $destinataire, string $sujet, string $texte): void
+    {
+        if (!$destinataire) {
+            return;
+        }
+        try {
+            (new Mailer('default'))
+                ->setFrom(['baptiste.lechat@isen-ouest.yncrea.fr' => 'Covoit\'ISEN'])
+                ->setTo($destinataire)
+                ->setSubject($sujet)
+                ->deliver($texte);
+        } catch (\Exception $e) {
+            // Mail non envoyé : sans gravité
+        }
     }
 }

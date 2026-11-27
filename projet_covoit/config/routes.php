@@ -84,6 +84,8 @@ return function (RouteBuilder $routes): void {
             ->setPatterns(['id' => '\d+'])->setPass(['id']);
         $builder->connect('/trajets/reserver/{id}', ['controller' => 'Trajets', 'action' => 'reserver'])
             ->setPatterns(['id' => '\d+'])->setPass(['id']);
+        $builder->connect('/trajets/annuler/{id}', ['controller' => 'Trajets', 'action' => 'annuler'])
+            ->setPatterns(['id' => '\d+'])->setPass(['id']);
 
 
 

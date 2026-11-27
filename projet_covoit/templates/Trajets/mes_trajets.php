@@ -50,6 +50,11 @@
                     <p><?= $reservation->trip->departure_time->format('d/m/Y H:i') ?></p>
                     <p>Conducteur : <?= h($reservation->trip->driver->username) ?></p>
                     <p>Mes places : <?= $reservation->seats ?></p>
+                    <div class="carte-actions">
+                        <?= $this->Form->postLink('Annuler ma réservation', ['action' => 'annuler', $reservation->id], [
+                            'confirm' => 'Annuler cette réservation ?',
+                        ]) ?>
+                    </div>
                 </div>
             <?php endforeach; ?>
         </section>
