@@ -1,0 +1,7 @@
+.api-doc { max-width: 880px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; color: #17212b; }
+.api-endpoint { border-top: 1px solid #d5dce2; padding: 1rem 0; }
+.api-doc pre { background: #f0f3f6; padding: 1rem; overflow-x: auto; border-radius: 6px; }
+.api-doc button { background: #174e70; color: white; border: 0; padding: .6rem 1rem; border-radius: 5px; cursor: pointer; margin: .5rem 0; }
+.api-doc button:disabled { opacity: .6; cursor: wait; }
+.api-doc input { width: 7rem; padding: .4rem; margin-right: .5rem; }
+.api-doc code { overflow-wrap: anywhere; }

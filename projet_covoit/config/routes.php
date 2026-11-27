@@ -48,6 +48,8 @@ return function (RouteBuilder $routes): void {
      * `{action}` markers.
      */
     $routes->setRouteClass(DashedRoute::class);
+    // Routes de l’API JSON et documentation
+    (require __DIR__ . '/api_routes.php')($routes);
 
     $routes->scope('/', function (RouteBuilder $builder): void {
         /*
